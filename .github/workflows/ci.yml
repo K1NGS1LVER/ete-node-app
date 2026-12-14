@@ -1,0 +1,31 @@
+# Part 3 - GitHub Actions CI. Runs on every push to main and on every pull request:
+# install dependencies, run the unit tests, and verify that the Docker image builds.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Verify the Docker image builds
+        run: docker build -t cats-dogs-node:${{ github.sha }} .

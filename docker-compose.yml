@@ -1,0 +1,41 @@
+# Part 3 - the Node.js app and MongoDB, wired together by Docker Compose.
+#
+# Networking: both services join the user-defined bridge network `ete-net`, so the app reaches
+# the database by its service name (`mongo`), not localhost.
+# Storage: MongoDB's /data/db is a named volume `mongo-data`, so votes survive `docker compose
+# down` and container restarts.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    networks:
+      - ete-net
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    image: k1ngs1lver/cats-dogs-node:1.0.0
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    networks:
+      - ete-net
+
+networks:
+  ete-net:
+    driver: bridge
+
+volumes:
+  mongo-data:

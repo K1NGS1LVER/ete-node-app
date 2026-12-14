@@ -1,0 +1,15 @@
+{
+  "name": "cats-dogs-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small Node.js Cats vs Dogs poll backed by MongoDB, for the ETE Part 3 task.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}
