@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validOption, tally } from "../lib.js";
+import { validOption, tally, describeVersion } from "../lib.js";
 
 test("validOption accepts only cats and dogs", () => {
   assert.equal(validOption("cats"), true);
@@ -22,4 +22,8 @@ test("tally tolerates missing options and junk rows", () => {
   assert.equal(t.cats, 1);
   assert.equal(t.dogs, 0);
   assert.equal(t.total, 1);
+});
+
+test("describeVersion names the app and version", () => {
+  assert.match(describeVersion(), /^cats-dogs-node \d+\.\d+\.\d+$/);
 });

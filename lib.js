@@ -1,5 +1,10 @@
 // Pure, dependency-free logic so it can be unit tested without MongoDB or Express.
 export const OPTIONS = ["cats", "dogs"];
+export const VERSION = "1.0.1";
+
+export function describeVersion() {
+  return `cats-dogs-node ${VERSION}`;
+}
 
 export function validOption(option) {
   return OPTIONS.includes(String(option || "").toLowerCase());

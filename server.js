@@ -1,6 +1,6 @@
 import express from "express";
 import { MongoClient } from "mongodb";
-import { validOption, tally } from "./lib.js";
+import { validOption, tally, describeVersion, VERSION } from "./lib.js";
 
 const PORT = parseInt(process.env.PORT || "3000", 10);
 const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:27017";
@@ -45,6 +45,10 @@ app.get("/healthz", async (_req, res) => {
   } catch (err) {
     res.status(503).json({ status: "unavailable", error: String(err.message || err) });
   }
+});
+
+app.get("/api/version", (_req, res) => {
+  res.json({ version: VERSION, description: describeVersion() });
 });
 
 app.get("/api/votes", async (_req, res) => {
